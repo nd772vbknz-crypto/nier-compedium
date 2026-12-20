@@ -935,6 +935,20 @@ body[data-lt] #vrLiq.l-vesper::before{background:url("data:image/svg+xml,%3Csvg 
 #cCall.vr-cut{border-color:#27ff7a!important;box-shadow:0 0 0 1px #27ff7a55,0 0 30px #27ff7a33}#cCall.vr-cut .ch-stato{color:#27ff7a}
 .ch-msg.m{align-self:flex-start;background:#04140b!important;border:1px solid #27ff7a66;color:#8dffb8!important;font-family:var(--mono)}.ch-msg.m b{color:#27ff7a!important}
 @media(prefers-reduced-motion:reduce){#cCall.vr-glitch{animation:none}}
+#mjO{background:rgba(2,6,4,.74)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#mjO .vrbox.mj{background:linear-gradient(180deg,#07110c,#040806)!important;color:#c8ffdd!important;border:1px solid #27ff7a88!important;border-radius:14px;box-shadow:0 0 0 1px #27ff7a22,0 0 60px #27ff7a22,inset 0 0 40px #27ff7a0d;position:relative;overflow:auto;gap:14px}
+#mjO .vrbox.mj::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(39,255,122,.05) 3px 4px)}
+#mjO .mjH{display:flex;align-items:center;gap:10px;font:700 11px var(--mono);letter-spacing:.18em;color:#27ff7a}
+#mjO .mjH i{width:8px;height:8px;border-radius:50%;background:#27ff7a;box-shadow:0 0 10px #27ff7a;animation:mjb 1.2s steps(2) infinite}@keyframes mjb{50%{opacity:.2}}
+#mjO .vrbox.mj h3{color:#e9fff2!important;font:700 26px var(--titoli)!important;letter-spacing:.08em;margin:0;text-shadow:2px 0 #ff2a6a55,-2px 0 #2affff55}
+#mjO .mj-msg{font:14px/1.6 var(--mono)!important;color:#c8ffdd!important;margin:0}
+#mjO .mj-msg b{display:inline-block;margin-right:10px;padding:2px 8px;border:1px solid #27ff7a88;border-radius:6px;color:#27ff7a;font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+#mjO .mjRows{display:grid;gap:8px}#mjO .mjRows div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;background:#0a1a12;border:1px solid #27ff7a33;border-radius:8px}
+#mjO .mjRows span{font:600 13px var(--mono);color:#8dffb8}
+#mjO .mjRows u{flex:0 0 46%;height:14px;border-radius:3px;background:repeating-linear-gradient(90deg,#1b4a31 0 6px,#123524 6px 9px);box-shadow:0 0 0 1px #27ff7a33}
+#mjO .vrb button{background:transparent!important;color:#27ff7a!important;border:1px solid #27ff7a!important;font-family:var(--mono)!important;letter-spacing:.12em}#mjO .vrb button:hover{background:#27ff7a22!important}
+@media(prefers-reduced-motion:reduce){#mjO .mjH i{animation:none}}
+body.vr-falsa{background:var(--nero)}body.vr-falsa #archivio{animation:none}
 </style></head><body><template id="shell"><aside id="cm" class="cm" hidden="" role="status" aria-live="polite"><div class="cmi" id="cmI"></div><div class="cmt"><b id="cmN"></b><p id="cmP"></p></div><button type="button" id="cmX" aria-label="Chiudi">✕</button></aside><div id="tv" aria-hidden="true"><i class="s"></i><i class="r"></i><i class="t"></i><i class="v"></i></div><div id="pw" hidden=""><div class="admbox"><h3 data-lab="pwT"></h3><p data-lab="pwP"></p><label>Password<input id="pwIn" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false"></label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="pwShow" style="width:auto"> Mostra la password</label><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="pwRemember" style="width:auto"> Rimani collegato su questo dispositivo</label><p id="pwMsg" role="status"></p><div class="admb"><button type="button" id="pwOk" data-lab="pwEntra"></button><button type="button" id="pwNo" data-lab="pwAnnulla"></button></div></div></div><div id="adm" hidden=""><div class="admbox"><h3>Connessione hosting (solo #admin)</h3><p>Questi dati restano solo in questo browser. Collega un repository GitHub per salvare e pubblicare direttamente il sito (GitHub Pages).</p><label>Repository (utente/nome)<input id="aRepo" placeholder="tuonome/nier" autocomplete="off"></label><label>File<input id="aPath" value="index.html"></label><label>Branch<input id="aBr" value="main"></label><label>Token GitHub (lascia vuoto per tenere quello salvato)<input id="aTok" type="password" autocomplete="off"></label><p id="aMsg" role="status"></p><p style="font-size:12.5px;margin:6px 0 0;line-height:1.4">Dopo il primo salvataggio vai su GitHub → Settings → Pages → Source: Deploy from a branch → scegli <b>main</b> e / (root). Il sito sarà online in 1-2 minuti.</p><div class="admb"><button type="button" id="aOk">Salva connessione</button><button type="button" id="aNo">Chiudi</button><button type="button" id="aOut">Esci</button></div></div></div>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="cT"><div class="gate-in"><div class="contratto">
 <div class="int"><small><span data-lab="gProt"></span> <span id="cProt"></span></small><h1 id="cT"></h1><div class="meta"><span data-lab="gContr"></span><span><span data-lab="gData"></span> <span id="cData"></span></span></div></div>
@@ -1783,7 +1797,7 @@ vrLO.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;i
 /* Area riservata «visibile ma censurata dai Medjed» */
 const mjB=document.createElement('button');mjB.id='adminCens';mjB.type='button';mjB.textContent='▓▓ Area riservata ▓▓';document.body.appendChild(mjB);
 const mjO=document.createElement('div');mjO.id='mjO';mjO.hidden=true;
-mjO.innerHTML='<div class="vrbox"><h3>▓▓ <span class="mj-red">AREA RISERVATA</span> ▓▓</h3><p class="mj-line">Medjed | Accesso negato. Stiamo leggendo questa sezione prima di te.</p><div class="mj-line">Password · <span class="mj-red">••••••••••••</span></div><div class="mj-line">Impostazioni · <span class="mj-red">████████████████</span></div><div class="mj-line">Webhook · <span class="mj-red">████████████████</span></div><div class="mj-line">Registro accessi · <span class="mj-red">████████████████</span></div><p class="mj-line">Medjed | Se vuoi leggerla davvero, spunta le clausole e firma. Oppure no: noi intanto abbiamo già copiato tutto.</p><div class="vrb"><button data-a="c" type="button">Chiudi</button></div></div>';
+mjO.innerHTML='<div class="vrbox mj"><div class="mjH"><i></i><span>MEDJED · CONNESSIONE INTERCETTATA</span></div><h3>AREA RISERVATA</h3><p class="mj-msg"><b>Medjed</b>Accesso negato. Stiamo leggendo questa sezione prima di te.</p><div class="mjRows"><div><span>Password</span><u></u></div><div><span>Impostazioni</span><u></u></div><div><span>Webhook</span><u></u></div><div><span>Registro accessi</span><u></u></div></div><p class="mj-msg"><b>Medjed</b>Se vuoi leggerla davvero, spunta le clausole e firma. Oppure no: noi intanto abbiamo già copiato tutto.</p><div class="vrb"><button data-a="c" type="button">Chiudi</button></div></div>';
 document.body.appendChild(mjO);
 mjB.addEventListener('click',()=>{mjO.hidden=false});
 mjO.addEventListener('click',e=>{if(e.target===mjO||(e.target.dataset&&e.target.dataset.a==='c'))mjO.hidden=true});
@@ -2367,18 +2381,34 @@ function vrLqVars(o){const s=vrLQ.style;s.setProperty('--lq',o.c);s.setProperty(
 {const _v=vrLiq;vrLiq=function(on){if(on){const k=(CS.tipo==='no'||!CS.mitt||CS.mitt==='nier')?'ladri':CS.mitt;if(D.liq&&D.liq[k])vrLqVars(D.liq[k])}_v(on)}}
 /* falso Nier */
 function isNierName(n){const t=(n||'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();return /\bnier\b/.test(t)&&(/\bokumura\b/.test(t)||t==='nier')}
-function isFake(){return !mod&&!!FIRMA.fake&&!sbloccato()}
-gate.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#cFirma,#cAuto');if(!b||mod)return;const nm=nomeIn.value.trim();FIRMA.fake=false;if(isNierName(nm)&&!sbloccato()){if(b.id==='cFirma'&&(nm.length<2||tratti<3))return;FIRMA.fake=true}},true);
+const vrForceFake=/[?&]falsa\b/.test(location.search);function vrReal(){return sbloccato()&&!vrForceFake}
+function isFake(){return !mod&&!!FIRMA.fake&&!vrReal()}
 function vrFalsa(){
   FIRMA.rude=true;FIRMA.auto=false;vrLS('vr_rude','1');vrLS('vr_auto','0');vrLS('vr_fake','1');
   vrLog('nome falso: Nier Okumura',FIRMA.nome,'accesso consentito · extra rude');
   const nm=FIRMA.nome||'ospite',Lx=(D.conto.minaccia||[]).map(x=>x.replace(/\{nome\}/g,nm));vrU().siege=1;
-  setTimeout(()=>{if(!isFake())return;vrHack(Lx.length?Lx:undefined);const m=(D.comm.rudiFalsa||[]).filter(l=>/^Medjed/.test(l));if(m.length)setTimeout(()=>vrSay(vrR(m),3600),3000)},1500);
+  vrFalsaPal();vrHack(Lx.length?Lx:undefined);try{vrShake('H')}catch(e){}const m=(D.comm.rudiFalsa||[]).filter(l=>/^Medjed/.test(l));if(m.length)setTimeout(()=>{if(isFake())vrSay(vrR(m),3600)},3200);
 }
-{const _a=apri;apri=function(){if(FIRMA.fake&&!sbloccato()&&!mod)vrFalsa();else if(!FIRMA.fake)vrLS('vr_fake','0');_a.apply(this,arguments)}}
+{const _a=apri;apri=function(){FIRMA.fake=!mod&&isNierName(FIRMA.nome)&&!vrReal();if(FIRMA.fake)vrFalsa();else{vrLS('vr_fake','0');vrFalsaPal()}_a.apply(this,arguments)}}
 {const _p=cmPool;cmPool=function(){if(isFake()&&(D.comm.rudiFalsa||[]).length)return D.comm.rudiFalsa.slice();return _p()}}
 new MutationObserver(()=>{if(!isFake())return;const ig=Q('.igor',pannello);if(!ig)return;ig.classList.add('rude');const p=Q('p',ig);if(p&&D.home.igorFalsa&&p.textContent!==D.home.igorFalsa)p.textContent=D.home.igorFalsa}).observe(pannello,{childList:true});
-if(vrLS('vr_seen')==='1'&&vrLS('vr_fake')==='1'&&isNierName(vrLS('vr_nome')||''))FIRMA.fake=true;
+if(vrLS('vr_seen')==='1'&&isNierName(vrLS('vr_nome')||FIRMA.nome||''))FIRMA.fake=true;
+/* ===== falso Nier: palette, Nikolai extra rude, editor admin ===== */
+(function(){const C=D.conto;
+ if(!Array.isArray(C.nikFalsaIn)||!C.nikFalsaIn.length)C.nikFalsaIn=['Lei non è Nīer Okumura. Lavoro per lei da anni e non l’ho mai vista così… scadente.','Pronto. So che si è firmato con il nome della mia cliente. Le consiglio di riattaccare e di pentirsi.','Nikolai, studio legale. Questa chiamata è registrata, e la sua firma è già un reato. Parli piano.'];
+ if(!Array.isArray(C.nikFalsa)||!C.nikFalsa.length)C.nikFalsa=['Non mi interessa cosa dice. Mi interessa che ha usato il nome di Nīer.','Ogni parola che scrive è un’aggravante. Continui pure.','Sostituzione di persona. Lo annoto, con vero piacere stavolta.','Se pensa di impietosirmi, ha sbagliato avvocatessa.','Medjed ha già il suo indirizzo. Io ho già il suo fascicolo.','Risparmi il fiato: la Contabile non tratta con chi usa il suo nome.','La sua presenza qui è tollerata, non gradita. Si regoli.','Non ho nulla da aggiungere. Lei invece ha molto da temere.'];
+ D.stileFalsa=Object.assign({rosso:'#ff1f3d',carta:'#f3dadd',nero:'#080204',pannello:'#1a070a',oro:'#ff6a4a',foglio:'#eed3d6'},D.stileFalsa)})();
+function vrFalsaPal(){const on=isFake(),b=document.body,h=document.documentElement,P=D.stileFalsa||{};
+ ['rosso','carta','nero','pannello','oro','foglio'].forEach(k=>{if(on&&P[k])b.style.setProperty('--'+k,P[k]);else b.style.removeProperty('--'+k)});
+ if(on){if(h.dataset.vrBg===undefined)h.dataset.vrBg=h.style.backgroundColor||'';h.style.backgroundColor=P.nero}else if(h.dataset.vrBg!==undefined){h.style.backgroundColor=h.dataset.vrBg;delete h.dataset.vrBg}
+ b.classList.toggle('vr-falsa',on)}
+vrFalsaPal();setInterval(()=>{if(isFake()!==document.body.classList.contains('vr-falsa'))vrFalsaPal()},1500);
+{const _r=nikReagisci;nikReagisci=function(m){if(isFake()&&(D.conto.nikFalsa||[]).length&&Math.random()<.75){nikMem.turns++;return nikPick(D.conto.nikFalsa)}return _r(m)}}
+{const _n3=nikStart;nikStart=function(){_n3();if(isFake()&&(D.conto.nikFalsaIn||[]).length){clearTimeout(nikTimer);const lg=$('chLog');if(lg)lg.innerHTML='';nikBusy=false;chAdd('n',vrR(D.conto.nikFalsaIn),()=>{nikI=1})}}}
+{const _v2=vrNewUI;vrNewUI=function(){const K={rosso:'Colore principale',carta:'Colore chiaro',nero:'Colore scuro',pannello:'Riquadri',oro:'Dettagli',foglio:'Carta del contratto'};
+ return _v2()+'<h3>Palette del sito per il falso Nīer</h3><p>Chi entra con quel nome vede il sito con questi colori.</p><div class="cxc">'+Object.keys(K).map(k=>'<label>'+K[k]+'<input type="color" data-vf="'+k+'" value="'+okC(D.stileFalsa[k])+'"></label>').join('')+'<label>Nikolai, frase d’apertura della chiamata (una per riga)<textarea rows="3" data-vn="conto.nikFalsaIn" data-vna="1">'+esc(D.conto.nikFalsaIn.join('\n'))+'</textarea></label><label>Nikolai, risposte extra rude (una per riga)<textarea rows="6" data-vn="conto.nikFalsa" data-vna="1">'+esc(D.conto.nikFalsa.join('\n'))+'</textarea></label></div>'}}
+pannello.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.vf){D.stileFalsa[t.dataset.vf]=t.value;dirty()}});
+
 /* Medjed interrompe la chiamata con Nikolai */
 function vrNikCut(){
   const call=$('cCall');if(mod||!call||call.hidden||call.classList.contains('vr-cut')||CS.mitt!=='medjed'||!CS.sent)return;
