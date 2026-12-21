@@ -730,41 +730,94 @@ nav,.barra{background:color-mix(in srgb,var(--pannello) 78%,transparent)}
 }
 .cc-nikolai .ccq, .conf-nikolai .ccq { color: #8a4a55; }
 
-/* ===== Confidant scheda backgrounds (calling-card inspired) ===== */
-.conf-phantom .card,
-.conf-phantom .persona,
-.scheda-conf.conf-phantom {
-  border-color: color-mix(in srgb, #c0182f 55%, var(--carta)) !important;
-  background: linear-gradient(165deg, color-mix(in srgb, #c0182f 14%, var(--pannello)) 0%, var(--pannello) 72%) !important;
+/* ===== Confidant tints – same language as calling cards ===== */
+.scheda-conf.conf-phantom,
+.scheda-conf.conf-medjed,
+.scheda-conf.conf-vesper,
+.scheda-conf.conf-nikolai{
+  --sangue: #c0182f;
+  border-radius: 16px;
+  padding: 4px 0 8px;
 }
-.conf-phantom .etichetta { background: #c0182f !important; color: #fff !important; }
-.conf-phantom .arc { background: #c0182f !important; }
+.scheda-conf.conf-medjed{ --sangue: #27a85a; }
+.scheda-conf.conf-vesper{ --sangue: #3b7bff; }
+.scheda-conf.conf-nikolai{ --sangue: #d4a5a5; }
 
-.conf-medjed .card,
-.conf-medjed .persona,
-.scheda-conf.conf-medjed {
-  border-color: color-mix(in srgb, #27a85a 55%, var(--carta)) !important;
-  background: linear-gradient(165deg, color-mix(in srgb, #27a85a 14%, var(--pannello)) 0%, var(--pannello) 72%) !important;
+/* Header / title area – soft glass wash like the card front */
+.scheda-conf.conf-phantom .testa,
+.scheda-conf.conf-medjed .testa,
+.scheda-conf.conf-vesper .testa,
+.scheda-conf.conf-nikolai .testa{
+  position: relative;
+  border-radius: 14px;
+  padding: 18px 18px 16px;
+  margin-bottom: 18px;
+  border: 1px solid color-mix(in srgb, var(--sangue) 35%, transparent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--sangue) 18%, transparent), transparent 58%),
+    radial-gradient(ellipse at 18% 0, color-mix(in srgb, var(--sangue) 28%, transparent), transparent 72%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 12%, transparent);
 }
-.conf-medjed .etichetta { background: #27a85a !important; color: #04140a !important; }
-.conf-medjed .arc { background: #27a85a !important; color: #04140a !important; }
-
-/* Vesper = calling card blue (#3b7bff / #5b8cff) */
-.conf-vesper .card,
-.conf-vesper .persona,
-.scheda-conf.conf-vesper {
-  border-color: color-mix(in srgb, #3b7bff 55%, var(--carta)) !important;
-  background: linear-gradient(165deg, color-mix(in srgb, #3b7bff 18%, var(--pannello)) 0%, var(--pannello) 72%) !important;
+.scheda-conf.conf-phantom .testa h2,
+.scheda-conf.conf-medjed .testa h2,
+.scheda-conf.conf-vesper .testa h2,
+.scheda-conf.conf-nikolai .testa h2{
+  box-shadow: none;
+  background: color-mix(in srgb, var(--sangue) 88%, #111);
+  color: #fff;
 }
-.conf-vesper .etichetta { background: #3b7bff !important; color: #e8f0ff !important; }
-.conf-vesper .arc { background: #3b7bff !important; color: #e8f0ff !important; }
-.conf-vesper .citazione { border-left-color: #3b7bff !important; }
+.scheda-conf.conf-nikolai .testa h2{
+  background: color-mix(in srgb, #e8b4b8 75%, #4a2a30);
+  color: #2a181c;
+}
+.scheda-conf.conf-medjed .testa h2{ color: #04140a; }
 
-/* List voce tint (subtle) */
-.voce.conf-phantom { border-left: 3px solid #c0182f44; }
-.voce.conf-medjed { border-left: 3px solid #27a85a44; }
-.voce.conf-vesper { border-left: 3px solid #3b7bff44; }
-.voce.conf-nikolai { border-left: 3px solid #e8b4b844; }
+/* Cards / persona blocks inside scheda */
+.scheda-conf.conf-phantom .card,
+.scheda-conf.conf-phantom .persona,
+.scheda-conf.conf-medjed .card,
+.scheda-conf.conf-medjed .persona,
+.scheda-conf.conf-vesper .card,
+.scheda-conf.conf-vesper .persona,
+.scheda-conf.conf-nikolai .card,
+.scheda-conf.conf-nikolai .persona{
+  border: 1px solid color-mix(in srgb, var(--sangue) 40%, transparent) !important;
+  border-radius: 14px !important;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, #fff 8%, transparent), transparent 55%),
+    radial-gradient(ellipse at 15% 0, color-mix(in srgb, var(--sangue) 22%, transparent), var(--pannello) 75%) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent), 0 8px 22px #0004;
+}
+.scheda-conf .etichetta,
+.scheda-conf .arc{
+  background: var(--sangue) !important;
+  color: #fff !important;
+}
+.scheda-conf.conf-medjed .etichetta,
+.scheda-conf.conf-medjed .arc{ color: #04140a !important; }
+.scheda-conf.conf-nikolai .etichetta,
+.scheda-conf.conf-nikolai .arc{ color: #2a181c !important; background: #e8b4b8 !important; }
+
+/* List names – left accent + soft fill, not a harsh wash */
+.voce.conf-phantom,
+.voce.conf-medjed,
+.voce.conf-vesper,
+.voce.conf-nikolai{
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+}
+.voce.conf-phantom{ border-left-color: #c0182f; background: linear-gradient(90deg, #c0182f18, transparent 70%); }
+.voce.conf-medjed{ border-left-color: #27a85a; background: linear-gradient(90deg, #27a85a18, transparent 70%); }
+.voce.conf-vesper{ border-left-color: #3b7bff; background: linear-gradient(90deg, #3b7bff18, transparent 70%); }
+.voce.conf-nikolai{ border-left-color: #d4a5a5; background: linear-gradient(90deg, #e8b4b820, transparent 70%); }
+.voce.conf-phantom.sel,
+.voce.conf-medjed.sel,
+.voce.conf-vesper.sel,
+.voce.conf-nikolai.sel{
+  background: var(--carta);
+  color: var(--nero);
+}
 
 /* ===== Static Velvet Room maps (no interactivity) ===== */
 .vr-plan-static{margin:0 0 28px;max-width:560px}
@@ -2641,7 +2694,6 @@ const VM_ZONE=[['tutto','Tutto',null,'Un banco dei pegni aperto solo di notte: o
 ['justine','Justine','304,204,82,88','Postazione di Justine. Controlla nomi, clausole e verbali.']];
 function planVelvet(){
  const tx=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+esc(TX(v))+'</text>';
- // Overview – full Velvet Room (static)
  let dr='';for(let r=0;r<3;r++)for(let i=0;i<9;i++)dr+='<rect class="dr" x="'+(96+i*24)+'" y="'+(22+r*18)+'" width="20" height="14" fill="none" stroke="var(--oro)" stroke-width=".8"/><circle cx="'+(106+i*24)+'" cy="'+(29+r*18)+'" r="1.6" fill="var(--oro)"/>';
  const overview='<svg viewBox="-6 -6 412 372" role="img" aria-label="'+esc(TX('Pianta del banco dei pegni notturno, la Stanza di Velluto di Nīer'))+'"><path class="w" fill="none" d="M84 10H328V96H390V300H250V350H150V300H10V150H84Z"/>'
   +dr+tx(206,90,'CASSETTI DELLE CHIAVI')
@@ -2653,34 +2705,8 @@ function planVelvet(){
   +'<circle cx="206" cy="190" r="13" fill="none" stroke="var(--oro)"/><path d="M206 184v12M200 196h12M198 184h16" stroke="var(--oro)"/>'+tx(206,219,'bilancia dei pegni')
   +'<path class="door" d="M156 350H244"/><path d="M200 320V272" stroke="var(--rosso)" stroke-width="2" stroke-dasharray="4 5"/>'+tx(200,338,'INGRESSO')
   +'</svg>';
-
- // Smaller focused zone maps
- const zones=[
-  {id:'ingresso',tit:'Ingresso',desc:'Si apre solo con la chiave, di notte. Da qui parte il percorso dell’Ospite.',
-   svg:'<svg viewBox="120 260 160 110" role="img" aria-label="Ingresso"><path class="w" fill="none" d="M150 300H250V350H150Z"/><path d="M200 320V272" stroke="var(--rosso)" stroke-width="2" stroke-dasharray="4 5"/><path class="door" d="M156 350H244"/>'+tx(200,338,'INGRESSO')+'</svg>'},
-  {id:'panca',tit:'Panca di Nīer',desc:'Il posto dove attende di essere ricevuta. Da qui osserva chi entra e chi firma.',
-   svg:'<svg viewBox="130 210 150 90" role="img" aria-label="Panca di Nīer"><rect class="az" x="146" y="232" width="120" height="34"/>'+tx(206,253,'PANCA DI NĪER')+'</svg>'},
-  {id:'bilancia',tit:'Bilancia dei pegni',desc:'Pesa ciò che l’Ospite è disposto a lasciare. Ogni pegno ha un peso e un prezzo.',
-   svg:'<svg viewBox="160 160 90 80" role="img" aria-label="Bilancia"><circle cx="206" cy="190" r="13" fill="none" stroke="var(--oro)"/><path d="M206 184v12M200 196h12M198 184h16" stroke="var(--oro)"/>'+tx(206,219,'bilancia')+'</svg>'},
-  {id:'sportello',tit:'Sportello di Igor',desc:'Dietro la grata si tengono le udienze. Igor ride e prende nota.',
-   svg:'<svg viewBox="100 100 220 70" role="img" aria-label="Sportello di Igor"><path class="rz" d="M110 112h192v40H110z"/><path d="M122 112v40M290 112v40M134 112v40M278 112v40" stroke="var(--oro)" stroke-width=".8"/>'+tx(206,136,'SPORTELLO DI IGOR')+'</svg>'},
-  {id:'cassetti',tit:'Cassetti delle chiavi',desc:'Ventisette cassetti numerati, uno per ogni chiave affidata.',
-   svg:'<svg viewBox="85 10 250 100" role="img" aria-label="Cassetti">'+dr+tx(206,90,'CASSETTI DELLE CHIAVI')+'</svg>'},
-  {id:'vesper',tit:'Angolo di Vesper',desc:'Agenda, orologi e lettere: nessuno entra senza un orario.',
-   svg:'<svg viewBox="10 150 120 100" role="img" aria-label="Vesper"><rect class="pz" x="22" y="164" width="92" height="66"/>'+tx(68,193,'VESPER')+tx(68,208,'agenda e orologi')+'</svg>'},
-  {id:'caroline',tit:'Postazione di Caroline',desc:'Sorveglia la disciplina e il passaggio verso lo sportello.',
-   svg:'<svg viewBox="300 100 90 100" role="img" aria-label="Caroline"><rect class="pz" x="312" y="110" width="66" height="72"/>'+tx(345,150,'CAROLINE')+'</svg>'},
-  {id:'justine',tit:'Postazione di Justine',desc:'Controlla nomi, clausole e verbali.',
-   svg:'<svg viewBox="300 195 90 100" role="img" aria-label="Justine"><rect class="pz" x="312" y="212" width="66" height="72"/>'+tx(345,252,'JUSTINE')+'</svg>'}
- ];
-
- const zoneCards=zones.map(z=>'<article class="vm-zone" data-zone="'+z.id+'"><div class="vm-zone-map">'+z.svg+'</div><div class="vm-zone-body"><h4>'+esc(TX(z.tit))+'</h4><p>'+esc(TX(z.desc))+'</p></div></article>').join('');
-
  return '<figure class="vr-plan vr-plan-static"><div class="vm-stage">'+overview+'</div>'
-  +'<figcaption class="vm-cap"><span class="vm-d">'+esc(TX('Un banco dei pegni aperto solo di notte: ogni cassetto custodisce una chiave.'))+'</span></figcaption></figure>'
-  +'<section class="vm-zones" aria-label="'+esc(TX('Zone della Stanza di Velluto'))+'"><h3 class="vm-zones-tit">'+esc(TX('Le zone della Stanza'))+'</h3>'
-  +'<p class="vm-zones-intro">'+esc(TX('Ogni angolo della Velvet Room ha una funzione. Scorri le piante di dettaglio.'))+'</p>'
-  +'<div class="vm-zones-grid">'+zoneCards+'</div></section>';
+  +'<figcaption class="vm-cap"><span class="vm-d">'+esc(TX('Un banco dei pegni aperto solo di notte: ogni cassetto custodisce una chiave.'))+'</span></figcaption></figure>';
 }
 (()=>{ /* map interactivity disabled – static plans only */ })();
 /* ---- iniezione dopo ogni rendering ---- */
