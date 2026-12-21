@@ -1,0 +1,18 @@
+VELVET ROOM — PACCHETTO OTTIMIZZATO
+
+Carica su GitHub Pages mantenendo questa struttura:
+- index.html
+- assets/fonts/liebeheide-color.otf
+- assets/fonts/apple-braille.ttf
+
+Non caricare soltanto index.html: i due file nella cartella assets/fonts servono
+per mantenere i font personalizzati. Il sito li carica separatamente; il file
+HTML iniziale è molto più leggero.
+
+I pulsanti interni di esportazione/salvataggio continuano a ricomporre un HTML
+autonomo con i font incorporati, così il flusso di salvataggio già presente
+rimane utilizzabile.
+
+I dati delle schede, l'ordine, i testi, le impostazioni e le visibilità sono
+stati mantenuti. I Confidant dei Ladri Fantasma, Futaba/Medjed e Note erano già
+presenti nel database originale e restano inclusi.
